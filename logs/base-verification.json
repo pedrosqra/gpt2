@@ -1,0 +1,32 @@
+{
+  "purpose": "Verificação local da base; não é resultado de treino nem benchmark CUDA.",
+  "python": "3.9.6",
+  "torch": "2.8.0",
+  "cuda_available": false,
+  "config_sha256": "44404995a1213e581562f1914c391fdfab2c1e08b510f0389e6617c6878e5983",
+  "cache_sha256": "95d79b056b02565e95d7e48d445b012aa2ca4fd0e18579675ab7a44bae56f53a",
+  "parameters": 11414016,
+  "active_parameters_per_token": 11414016,
+  "corpus": {
+    "vocab_size": 16000,
+    "train": {
+      "tokens": 27451491,
+      "words": 19992559,
+      "documents": 20722
+    },
+    "val": {
+      "tokens": 1576142,
+      "words": 1146783,
+      "documents": 1152
+    }
+  },
+  "train_fertility": 1.3730854064254605,
+  "epoch_steps": 6702,
+  "epoch_tokens": 27451392,
+  "checks": [
+    "alvos deslocados em +1 token",
+    "retomada determinística do loader",
+    "shapes e máscara causal",
+    "BPB analítico por bytes dos tokens avaliados"
+  ]
+}

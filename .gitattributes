@@ -1,0 +1,6 @@
+# Preserva os bytes dos artefatos experimentais e os hashes das fontes.
+*.py text eol=lf
+configs/*.json text eol=lf
+logs/**/*.csv -text whitespace=cr-at-eol
+logs/**/*.json -text
+*.png binary

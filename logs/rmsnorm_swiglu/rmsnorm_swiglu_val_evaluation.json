@@ -1,0 +1,12 @@
+{
+  "loss": 4.6909906264634165,
+  "perplexity": 108.96106607663414,
+  "bpb": 1.3527519702117425,
+  "evaluated_tokens": 1575936,
+  "evaluated_bytes": 7884234,
+  "samples": {
+    "Nos últimos anos,": "Nos últimos anos, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a pesquisa",
+    "Este trabalho tem como objetivo": "Este trabalho tem como objetivo geral analisar a pesquisa, a pesquisa, a pesquisa, a pesquisa, a pesquisa foi realizada por meio de pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir",
+    "No contexto brasileiro,": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a pesquisa"
+  }
+}

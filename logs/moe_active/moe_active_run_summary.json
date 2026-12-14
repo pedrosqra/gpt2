@@ -1,0 +1,73 @@
+{
+  "config_path": "configs/moe_active.json",
+  "config_sha256": "007f33eae8eaf01dcbdd3177fd841db80e66581007f4b6b6ec084e2339314ee5",
+  "corpus_npz_sha256": "95d79b056b02565e95d7e48d445b012aa2ca4fd0e18579675ab7a44bae56f53a",
+  "checkpoint_path": "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/latest.pt",
+  "checkpoint_sha256": "a7d139fdf93952373014f35bfb758b4d419ef9218ad5e36befa49454aab48ee3",
+  "log_path": "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/moe_active.csv",
+  "expert_log_path": "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/moe_active_experts.csv",
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_capability": "7.5",
+    "precision": "fp16"
+  },
+  "parameters": {
+    "total": 17733120,
+    "active_per_token": 11423232
+  },
+  "budget": {
+    "seed": 123,
+    "batch_size": 16,
+    "context_length": 256,
+    "total_steps": 6702,
+    "total_tokens": 27451392,
+    "amp_skipped_steps": 0
+  },
+  "timing_seconds": {
+    "init_seconds": 3.4758,
+    "first_step_seconds": 23.0786,
+    "steps_sum_seconds": 537.3665,
+    "steady_steps_seconds": 514.2879,
+    "validation_seconds": 167.3383,
+    "checkpoint_seconds": 10.6228,
+    "total_wall_seconds": 725.2186
+  },
+  "throughput_tokens_per_s": {
+    "mean_step_rate": 55274.36,
+    "aggregate_all_steps": 51085.05,
+    "aggregate_after_step1": 53369.52,
+    "tokens_over_total_wall": 37852.57
+  },
+  "memory_mib": {
+    "train_peak_allocated": 1241.19,
+    "train_peak_reserved": 1450.0,
+    "session_peak_allocated": 1241.19,
+    "session_peak_reserved": 1450.0
+  },
+  "final_validation": {
+    "loss": 4.625208206808822,
+    "perplexity": 102.02401296564165,
+    "bpb": 1.3337821395557101,
+    "evaluated_tokens": 1575936,
+    "evaluated_bytes": 7884234
+  },
+  "source_sha256": {
+    "gpt.py": "fa3315a0e335918d7bb38c08b8e2ef9419b7f47bd736a708f5d6ce32a8dcedd1",
+    "data.py": "29e895df5fc54d4ef9194c02365e16f6be585f1e01eafe6f75d0046e504ef762",
+    "train.py": "2269fa18998af7e65ac6a6f7d994516f16a79a0084ccea493dadd4e516d49c38",
+    "evaluate.py": "98d1e7e0dcf8fe67da7e0618d1ccb0bffab4028c3457f21ae0321f805dde8be7",
+    "benchmark.py": "6c76529d54f7903fa4c07a1ee43c237a39a88e471b7c7d09e50755d61c38467c",
+    "moe/moe_vanilla.py": "5a1a2c899c1c61646d86daea1080081bf1eef2528f130c7ce24bad56d3d82202",
+    "treino4/rmsnorm.py": "803c179c5e9261cec2a05ced15e077004a7b501135c2261bd72db2f7e9ea1171",
+    "treino4/swiglu.py": "b6bf228332f57b46fc0a672a41b38e210e2ee68fc00d58ad504ab667adf4a581",
+    "training/checkpoint.py": "5373a4c6d169a0acfbf75b773180ff37edf28f860394ff1d126e3e719b1c931d",
+    "training/logging.py": "808b14e625fa9e2997a9bd1fe316e296e4469e8271917fe5876d2e034476500b",
+    "training/optimizer.py": "2f454ffe27f8f3b7ed6266f532ea691cc36e9509ad00abb71bcd35c8c974f980",
+    "training/precision.py": "9f9fff60eb8ec04d9fdf729a1e5e51ae3e62aebe98d4c093e418aeaf29c8fa41",
+    "training/validation.py": "eafa6a6dbe9b26e642a9eeedb21a87520dbf07e6e1d151a912f526bc2b770a0f"
+  }
+}

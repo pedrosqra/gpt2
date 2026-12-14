@@ -1,0 +1,118 @@
+{
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_capability": "7.5",
+  "modes": {
+    "train_fp16_eager": {
+      "batch_size": 16,
+      "dtype": "float16",
+      "dropout_p": 0.1,
+      "backward": true,
+      "compiled": false,
+      "forced_backends": {
+        "FLASH_ATTENTION": "unavailable (RuntimeError: No available kernel. Aborting execution.)",
+        "EFFICIENT_ATTENTION": "ok",
+        "MATH": "ok"
+      },
+      "default_profiled_cuda_ops": [
+        {
+          "name": "fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)",
+          "count": 1,
+          "cuda_time_us": 219.23
+        },
+        {
+          "name": "fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm75(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm75, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)",
+          "count": 1,
+          "cuda_time_us": 522.08
+        }
+      ]
+    },
+    "train_fp16_compiled_model": {
+      "batch_size": 16,
+      "dtype": "autocast_float16",
+      "dropout_p": 0.1,
+      "backward": true,
+      "compiled": true,
+      "default_profiled_cuda_ops": [
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+          "count": 13,
+          "cuda_time_us": 3003.96
+        },
+        {
+          "name": "fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)",
+          "count": 4,
+          "cuda_time_us": 906.27
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x256_ldg8_relu_f2f_stages_32x1_tn",
+          "count": 8,
+          "cuda_time_us": 834.75
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_tn",
+          "count": 4,
+          "cuda_time_us": 684.96
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn",
+          "count": 21,
+          "cuda_time_us": 3382.26
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+          "count": 20,
+          "cuda_time_us": 1247.29
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_stages_32x1_nt",
+          "count": 5,
+          "cuda_time_us": 2262.29
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_stages_32x1_nn",
+          "count": 4,
+          "cuda_time_us": 576.86
+        },
+        {
+          "name": "fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm75(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm75, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)",
+          "count": 4,
+          "cuda_time_us": 2118.77
+        }
+      ]
+    },
+    "eval_fp32_inference_model": {
+      "batch_size": 8,
+      "dtype": "float32",
+      "dropout_p": 0.0,
+      "backward": false,
+      "compiled": false,
+      "inference_mode": true,
+      "forced_backends": {
+        "FLASH_ATTENTION": "unavailable (RuntimeError: No available kernel. Aborting execution.)",
+        "EFFICIENT_ATTENTION": "ok",
+        "MATH": "ok"
+      },
+      "default_profiled_cuda_ops": [
+        {
+          "name": "volta_sgemm_128x128_tn",
+          "count": 13,
+          "cuda_time_us": 4235.63
+        },
+        {
+          "name": "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)",
+          "count": 4,
+          "cuda_time_us": 726.46
+        },
+        {
+          "name": "volta_sgemm_128x64_tn",
+          "count": 12,
+          "cuda_time_us": 2342.87
+        }
+      ]
+    }
+  }
+}

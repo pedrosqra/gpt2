@@ -1,0 +1,128 @@
+{
+  "runs": {
+    "sdpa_probe": {
+      "command": [
+        "/usr/bin/python3",
+        "benchmark.py",
+        "--device",
+        "cuda",
+        "--probe-sdpa-only",
+        "--probe-output",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/sdpa_backend_probe.json"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 45.7119,
+          "finished_epoch": 1797187310.16
+        }
+      ],
+      "subprocess_wall_seconds": 45.7119
+    },
+    "benchmark_5stages": {
+      "command": [
+        "/usr/bin/python3",
+        "benchmark.py",
+        "--device",
+        "cuda",
+        "--warmup-steps",
+        "15",
+        "--measure-steps",
+        "200",
+        "--output",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/benchmark_pipeline.csv"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 97.3293,
+          "finished_epoch": 1797187407.53
+        }
+      ],
+      "subprocess_wall_seconds": 97.3293
+    },
+    "vanilla": {
+      "command": [
+        "/usr/bin/python3",
+        "train.py",
+        "--config",
+        "configs/vanilla.json",
+        "--device",
+        "cuda",
+        "--log-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/vanilla/vanilla.csv",
+        "--checkpoint-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/vanilla/latest.pt"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 338.9487,
+          "finished_epoch": 1797187747.79
+        }
+      ],
+      "subprocess_wall_seconds": 338.9487
+    },
+    "moe_active": {
+      "command": [
+        "/usr/bin/python3",
+        "train.py",
+        "--config",
+        "configs/moe_active.json",
+        "--device",
+        "cuda",
+        "--log-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/moe_active.csv",
+        "--checkpoint-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/latest.pt"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 730.25,
+          "finished_epoch": 1797188478.08
+        }
+      ],
+      "subprocess_wall_seconds": 730.25
+    },
+    "moe_total": {
+      "command": [
+        "/usr/bin/python3",
+        "train.py",
+        "--config",
+        "configs/moe_total.json",
+        "--device",
+        "cuda",
+        "--log-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_total/moe_total.csv",
+        "--checkpoint-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_total/latest.pt"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 681.3508,
+          "finished_epoch": 1797189159.48
+        }
+      ],
+      "subprocess_wall_seconds": 681.3508
+    },
+    "rmsnorm_swiglu": {
+      "command": [
+        "/usr/bin/python3",
+        "train.py",
+        "--config",
+        "configs/rmsnorm_swiglu.json",
+        "--device",
+        "cuda",
+        "--log-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/rmsnorm_swiglu/rmsnorm_swiglu.csv",
+        "--checkpoint-path",
+        "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/rmsnorm_swiglu/latest.pt",
+        "--resume"
+      ],
+      "sessions": [
+        {
+          "elapsed_seconds": 146.1554,
+          "finished_epoch": 1797189805.84
+        }
+      ],
+      "subprocess_wall_seconds": 146.1554
+    }
+  }
+}

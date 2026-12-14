@@ -1,0 +1,61 @@
+# Ambiente local
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vercel/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Dados, pesos, pacotes e execuções locais
+corpus/
+data/
+runs/
+runs_repro/
+logs_repro/
+artifacts/
+resultados/
+resultados_experimentos/
+teste_final/
+*.pt
+*.pth
+*.npz
+*.parquet
+*.zip
+*.bak
+*.tmp
+*.tar.gz
+test.txt
+train.txt
+val.txt
+
+# Material privado
+/estudo-local/
+/guia-local/
+/.stash_4_otimizacoes/
+*.[mM][dD]
+!/README.md
+!/logs/README.md
+
+# Apenas o notebook unificado e as verificações mantidas
+*.ipynb
+/colab/*
+!/colab/package_colab.py
+!/colab/run_all_colab.ipynb
+/tests/*
+!/tests/verify_*.py
+
+# Resultados documentados
+/logs/*
+!/logs/README.md
+!/logs/base-verification.json
+!/logs/benchmark_pipeline.csv
+!/logs/sdpa_backend_probe.json
+!/logs/session_manifest.json
+!/logs/plots/
+!/logs/vanilla/
+!/logs/moe_active/
+!/logs/moe_total/
+!/logs/rmsnorm_swiglu/

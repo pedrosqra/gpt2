@@ -1,0 +1,40 @@
+{
+  "model": {
+    "vocab_size": 16000,
+    "context_length": 256,
+    "embedding_dim": 256,
+    "num_heads": 4,
+    "num_layers": 4,
+    "dropout_rate": 0.1,
+    "use_qkv_bias": false,
+    "use_flash_attention": true,
+    "use_moe": true,
+    "num_experts": 8,
+    "num_experts_per_tok": 2,
+    "expert_hidden_dim": 128,
+    "aux_loss_weight": 0.01
+  },
+  "training": {
+    "seed": 123,
+    "device": "auto",
+    "batch_size": 16,
+    "eval_batch_size": 8,
+    "peak_learning_rate": 0.0005,
+    "initial_learning_rate": 0.00005,
+    "min_learning_rate": 0.00005,
+    "warmup_fraction": 0.05,
+    "weight_decay": 0.1,
+    "max_grad_norm": 1.0,
+    "checkpoint_every": 500,
+    "max_steps": null,
+    "resume": false,
+    "precision": "auto",
+    "use_fused_adamw": true,
+    "use_compile": true
+  },
+  "paths": {
+    "data": "data/corpus.npz",
+    "log": "logs/moe_total/moe_total.csv",
+    "checkpoint": "runs/moe_total/latest.pt"
+  }
+}

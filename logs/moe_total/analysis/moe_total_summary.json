@@ -1,0 +1,60 @@
+{
+  "run_name": "moe_total",
+  "checkpoint": "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_total/latest.pt",
+  "checkpoint_sha256": "e2c6779710a59501b03cd07f9a697c7749ac22f16845a8a282e02bd23ecf4d8d",
+  "documents": 1152,
+  "token_category_specialization": {
+    "layer_0": {
+      "max_dev_pp": 13.93,
+      "peak": "pontuacao -> E4 (+13.93 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 26.29,
+      "peak": "pontuacao -> E4 (+26.29 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 30.86,
+      "peak": "numero -> E5 (+30.86 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 31.52,
+      "peak": "numero -> E5 (+31.52 p.p.)"
+    }
+  },
+  "sigla_centro_specialization": {
+    "layer_0": {
+      "max_dev_pp": 1.39,
+      "peak": "CEEI -> E6 (-1.39 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 1.17,
+      "peak": "CSTR -> E7 (+1.17 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 2.91,
+      "peak": "CSTR -> E5 (+2.91 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 2.54,
+      "peak": "CSTR -> E3 (+2.54 p.p.)"
+    }
+  },
+  "area_specialization": {
+    "layer_0": {
+      "max_dev_pp": 1.39,
+      "peak": "Engenharias/TI -> E6 (-1.39 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 1.17,
+      "peak": "Saúde/Agrárias -> E7 (+1.17 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 2.91,
+      "peak": "Saúde/Agrárias -> E5 (+2.91 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 2.54,
+      "peak": "Saúde/Agrárias -> E3 (+2.54 p.p.)"
+    }
+  }
+}

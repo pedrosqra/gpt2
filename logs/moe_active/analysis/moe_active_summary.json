@@ -1,0 +1,60 @@
+{
+  "run_name": "moe_active",
+  "checkpoint": "/content/drive/MyDrive/gpt2-ufcg/resultados_experimentos/moe_active/latest.pt",
+  "checkpoint_sha256": "a7d139fdf93952373014f35bfb758b4d419ef9218ad5e36befa49454aab48ee3",
+  "documents": 1152,
+  "token_category_specialization": {
+    "layer_0": {
+      "max_dev_pp": 19.74,
+      "peak": "pontuacao -> E4 (+19.74 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 15.99,
+      "peak": "pontuacao -> E2 (+15.99 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 30.84,
+      "peak": "pontuacao -> E6 (+30.84 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 37.56,
+      "peak": "numero -> E0 (+37.56 p.p.)"
+    }
+  },
+  "sigla_centro_specialization": {
+    "layer_0": {
+      "max_dev_pp": 1.56,
+      "peak": "CEEI -> E6 (-1.56 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 1.34,
+      "peak": "CEEI -> E3 (-1.34 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 1.57,
+      "peak": "CEEI -> E4 (+1.57 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 2.79,
+      "peak": "CDSA -> E3 (-2.79 p.p.)"
+    }
+  },
+  "area_specialization": {
+    "layer_0": {
+      "max_dev_pp": 1.56,
+      "peak": "Engenharias/TI -> E6 (-1.56 p.p.)"
+    },
+    "layer_1": {
+      "max_dev_pp": 1.34,
+      "peak": "Engenharias/TI -> E3 (-1.34 p.p.)"
+    },
+    "layer_2": {
+      "max_dev_pp": 1.57,
+      "peak": "Engenharias/TI -> E4 (+1.57 p.p.)"
+    },
+    "layer_3": {
+      "max_dev_pp": 2.5,
+      "peak": "Saúde -> E0 (+2.50 p.p.)"
+    }
+  }
+}

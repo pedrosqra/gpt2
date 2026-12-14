@@ -1,0 +1,12 @@
+{
+  "loss": 4.625208206808822,
+  "perplexity": 102.02401296564165,
+  "bpb": 1.3337821395557101,
+  "evaluated_tokens": 1575936,
+  "evaluated_bytes": 7884234,
+  "samples": {
+    "Nos últimos anos,": "Nos últimos anos, o que se refere à saúde, a saúde pública, a saúde e a saúde, a saúde, a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde, a saúde, a saúde e a saúde, a",
+    "Este trabalho tem como objetivo": "Este trabalho tem como objetivo geral analisar a importância da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a pesquisa, a partir da",
+    "No contexto brasileiro,": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da"
+  }
+}
