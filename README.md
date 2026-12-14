@@ -44,14 +44,16 @@ Consulte [logs/README.md](logs/README.md) para detalhes de origem e leitura de c
 
 ## Resultados oficiais (Validação · Tesla T4 SM 7.5 · PyTorch 2.14.1+cu130 · 1 época = `6.702` passos)
 
-| Experimento | Config | Parâm. totais | Parâm. ativos | Loss val | PPL val | BPB val | Regime (tok/s) | Parede interno | VRAM treino |
+| Experimento | Config | Parâm. totais | Parâm. ativos | Loss val | PPL val | BPB val | Regime (tok/s) | Tempo de parede interno | VRAM treino |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Treino 1 — Vanilla** | `configs/vanilla.json` | `11.414.016` | `11.414.016` | `4,7093` | `110,98` | `1,3580` | `159.616` | `333,7 s` | `1.122,7 MiB` |
 | **Treino 2 — MoE Ativos (`h=512`)** | `configs/moe_active.json` | `17.733.120` | `11.423.232` | **`4,6252`** | **`102,02`** | **`1,3338`** | `53.370` | `725,2 s` | `1.241,2 MiB` |
 | **Treino 3 — MoE Totais (`h=128`)** | `configs/moe_total.json` | `11.429.376` | `9.847.296` | `4,7967` | `121,11` | `1,3832` | `57.081` | `676,3 s` | `1.108,3 MiB` |
 | **Treino 4 — RMSNorm + SwiGLU (`h=688`)** | `configs/rmsnorm_swiglu.json` | `11.422.976` | `11.422.976` | `4,6910` | `108,96` | `1,3528` | **`161.276`** | `353,8 s`* | **`1.076,3 MiB`** |
 
-*\*O Treino 4 sofreu desconexão de VM no passo `4.500` e retomou automaticamente via `--resume` com estados de RNG preservados, incluindo duas compilações (`25,2 s + 29,2 s`) e duas inicializações (`12,5 s`). Os `6.700` passos em regime somaram `170,2 s` (vs. `172,0 s` no Vanilla).*
+\* A VM desconectou após o passo 4.500 do Treino 4. O treino retomou do checkpoint com `--resume` e restaurou os estados de RNG. Os **353,8 s** de tempo de parede interno acumulado incluem o primeiro passo de cada sessão (25,2 s e 29,2 s). Esses tempos medem os passos completos, incluindo a compilação.
+
+A coluna **Regime** exclui o primeiro passo de cada sessão. No Treino 4, os 6.700 passos restantes somaram 170,16 s e renderam **161.276 tokens/s**. Já o campo `aggregate_after_step1` exclui apenas o passo 1 e inclui a retomada no passo 4.501, resultando em **137.648,78 tokens/s**. Veja o [cálculo a partir do CSV](logs/README.md#throughput-do-treino-4).
 
 ## Hashes SHA-256 dos 4 checkpoints congelados
 
@@ -106,6 +108,16 @@ Cada execução concluída cria uma pasta exclusiva em `logs_repro/` e imprime o
 O campo **`bpb`** indica os bits por byte no teste. Quanto menor o valor, melhor. Os resultados incluem `loss`, `perplexity`, `evaluated_tokens` e `evaluated_bytes`. O script confere se as contagens coincidem entre os quatro modelos. Registre o BPB de teste separadamente do BPB de validação.
 
 O avaliador usa janelas completas de 256 tokens sem sobreposição. São necessários pelo menos 257 tokens após a tokenização para formar a primeira janela com os respectivos alvos. O trecho final que não completa uma janela fica fora do cálculo.
+
+### Registrar o teste oficial
+
+Use `logs_repro/` para ensaios. Quando o texto de teste oficial for liberado, execute a avaliação com os pesos congelados e uma pasta de saída versionável.
+
+```bash
+python evaluate_all.py corpus/test.txt --output-dir logs/teste
+```
+
+O comando imprime o caminho de uma nova pasta `logs/teste/teste-…/`. Confira os hashes e as contagens e adicione ao Git apenas `resultados.csv` e `resultados.json` dessa execução. Preserve o texto, o tokenizador e os pesos fora do repositório.
 
 ## Reprodução segura (sem sobrescrever logs nem checkpoints congelados)
 

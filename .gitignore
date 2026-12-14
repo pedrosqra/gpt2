@@ -59,3 +59,10 @@ val.txt
 !/logs/moe_active/
 !/logs/moe_total/
 !/logs/rmsnorm_swiglu/
+
+# Apenas os dois relatórios gerados para o teste oficial
+!/logs/teste/
+/logs/teste/**
+!/logs/teste/teste-*/
+!/logs/teste/teste-*/resultados.csv
+!/logs/teste/teste-*/resultados.json

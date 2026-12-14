@@ -24,7 +24,31 @@ Cada pasta contém:
 - `<modelo>.csv`: 6.702 passos sequenciais com `step`, `tokens_seen`, `train_loss`, `val_loss`, `val_perplexity`, `val_bpb`, `learning_rate`, `step_duration_seconds`, `tokens_per_s`, `cuda_peak_mib` (pico exclusivo de treino), `total_training_seconds`, `amp_skipped_step` e (nos MoEs) `aux_loss`, `expert_load_min`, `expert_load_max`.
 - `<modelo>_run_summary.json`: decomposição completa do tempo de parede (`init_seconds`, `first_step_seconds`, `steps_sum_seconds`, `steady_steps_seconds`, `validation_seconds`, `checkpoint_seconds`, `total_wall_seconds`), 4 definições de throughput, picos de VRAM separados (`train_peak_*` vs. `session_peak_*`), versões de ambiente e hashes SHA-256 de config, `corpus.npz`, checkpoint e todos os 13 arquivos `.py` executados.
 
-*Nota sobre o Treino 4 (`rmsnorm_swiglu`):* a VM desconectou após o checkpoint do passo `4.500` e retomou automaticamente via `--resume` com RNG restaurado (passos `4.501..6.702`). Por isso, `rmsnorm_swiglu_run_summary.json` soma duas compilações (`25,2 s` no passo 1 + `29,2 s` no passo `4.501`) e duas inicializações (`12,5 s`), enquanto `session_manifest.json` registra o tempo externo da sessão final de retomada (`146,2 s`).
+### Throughput do Treino 4
+
+O Treino 4 (`rmsnorm_swiglu`) retomou do checkpoint 4.500 com os estados de RNG restaurados. O CSV registra **25,2 s no passo 1** e **29,2 s no passo 4.501**. São durações dos passos completos, incluindo o custo de compilação. Os registros não isolam o tempo gasto apenas na compilação.
+
+| Medida | Passos considerados | Tempo dos passos | Tokens/s |
+|---|---|---:|---:|
+| `aggregate_after_step1` no JSON | 2 a 6.702 | 199,40 s | 137.648,78 |
+| Regime no artigo e no README | 2 a 4.500 e 4.502 a 6.702 | 170,16 s | 161.276 |
+
+O cálculo em regime usa os 4.096 tokens de cada lote e a soma das durações sem arredondamento intermediário. Para reproduzir o valor da tabela, execute na raiz do projeto.
+
+```bash
+python - <<'PYTHON'
+import csv
+from pathlib import Path
+
+with Path("logs/rmsnorm_swiglu/rmsnorm_swiglu.csv").open(newline="") as f:
+    tempos = [float(r["step_duration_seconds"]) for r in csv.DictReader(f)
+              if int(r["step"]) not in (1, 4501)]
+assert len(tempos) == 6700
+print(round(len(tempos) * 4096 / sum(tempos)))  # 161276
+PYTHON
+```
+
+O tempo de parede interno acumulado de 353,8 s inclui os dois passos iniciais, as inicializações (12,5 s no total), as validações e os salvamentos registrados. O trabalho eventualmente descartado entre o último checkpoint e a queda ficou fora da medição. O manifesto externo (`session_manifest.json`) registra apenas a sessão de retomada desse modelo (146,2 s).
 
 ## 2. Avaliação final — `<modelo>_val_evaluation.json`
 
