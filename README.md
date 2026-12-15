@@ -6,7 +6,7 @@ O projeto parte do [GPT-2 de Sebastian Raschka](https://github.com/rasbt/LLMs-fr
 
 Para calcular o BPB com os pesos congelados, siga [Como avaliar um arquivo de teste](#como-avaliar-um-arquivo-de-teste).
 
-Link para o Drive com checkpoints e artigo: [DRIVE](https://drive.google.com/drive/folders/1wLkqepxI80dFouahK4sSRUWszN5oHgYN?usp=sharing).
+**Link para o Drive com checkpoints e artigo:** [DRIVE](https://drive.google.com/drive/folders/1wLkqepxI80dFouahK4sSRUWszN5oHgYN?usp=sharing).
 ## Estrutura do projeto
 
 ```text
